@@ -22,7 +22,7 @@ import (
 const ManifestName = "loc-manifest.json"
 
 // ManifestSchemaVersion is the record's shape; a record with any other value is an error.
-const ManifestSchemaVersion = 2
+const ManifestSchemaVersion = 1
 
 // Manifest describes one target's build. No timestamps, so identical builds match.
 type Manifest struct {

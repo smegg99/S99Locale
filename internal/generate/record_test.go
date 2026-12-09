@@ -219,9 +219,9 @@ func TestABadRecordRemovesNothing(t *testing.T) {
 			})
 			return filepath.Join(pkg, "messages.go")
 		}},
-		{"another schema version", generate.ManifestName + ": schemaVersion 1, want 2; remove that record by hand, and any file it lists that loc wrote", func(t *testing.T, pkg, _ string) string {
+		{"another schema version", generate.ManifestName + ": schemaVersion 2, want 1; remove that record by hand, and any file it lists that loc wrote", func(t *testing.T, pkg, _ string) string {
 			tamper(t, pkg, func(man map[string]any) {
-				man["schemaVersion"] = 1
+				man["schemaVersion"] = 2
 				man["files"].(map[string]any)["messages.go"] = sumOf(t, filepath.Join(pkg, "messages.go"))
 			})
 			return filepath.Join(pkg, "messages.go")
